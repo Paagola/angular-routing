@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { InicioComponent } from './pages/inicio/inicio.component';
 import { AulaComponent } from './pages/aula/aula.component';
 import { MaterialesComponent } from './pages/aula/materiales/materiales.component';
+import { DetalleMaterialComponent } from './pages/aula/detalle-material/detalle-material.component';
 import { AvisosComponent } from './pages/aula/avisos/avisos.component';
 import { AyudaComponent } from './pages/ayuda/ayuda.component';
 import { NoEncontradoComponent } from './pages/no-encontrado/no-encontrado.component';
@@ -15,6 +16,7 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'materiales', pathMatch: 'full' },
       { path: 'materiales', component: MaterialesComponent },
+      { path: 'materiales/:id', component: DetalleMaterialComponent },
       { path: 'avisos', component: AvisosComponent },
     ],
   },

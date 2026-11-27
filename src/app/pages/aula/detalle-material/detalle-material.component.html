@@ -1,1 +1,13 @@
 <h3>Detalle del material</h3>
+
+<p>Identificador: {{ id$ | async }}</p>
+<p class="nota">Con snapshot: {{ idSnapshot }} (no cambia si saltas a otro material desde aquí)</p>
+
+<p>
+  Ir a:
+  <a [routerLink]="['/aula/materiales', 1]">1</a> ·
+  <a [routerLink]="['/aula/materiales', 7]">7</a> ·
+  <a [routerLink]="['/aula/materiales', 12]">12</a>
+</p>
+
+<a routerLink="../">← Volver a la lista</a>
