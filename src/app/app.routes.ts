@@ -4,7 +4,6 @@ import { AulaComponent } from './pages/aula/aula.component';
 import { MaterialesComponent } from './pages/aula/materiales/materiales.component';
 import { DetalleMaterialComponent } from './pages/aula/detalle-material/detalle-material.component';
 import { AvisosComponent } from './pages/aula/avisos/avisos.component';
-import { AyudaComponent } from './pages/ayuda/ayuda.component';
 import { NoEncontradoComponent } from './pages/no-encontrado/no-encontrado.component';
 
 export const routes: Routes = [
@@ -20,7 +19,10 @@ export const routes: Routes = [
       { path: 'avisos', component: AvisosComponent },
     ],
   },
-  { path: 'ayuda', component: AyudaComponent },
+  {
+    path: 'ayuda',
+    loadComponent: () => import('./pages/ayuda/ayuda.component').then((m) => m.AyudaComponent),
+  },
 
   // redirecciones, siempre antes del comodín
   { path: 'portal', redirectTo: '/aula', pathMatch: 'full' },
