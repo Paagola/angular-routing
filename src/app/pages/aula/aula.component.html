@@ -1,1 +1,14 @@
 <h2>Aula virtual</h2>
+
+<nav>
+  <a routerLink="materiales" routerLinkActive="activo">Materiales</a>
+  <a routerLink="avisos" routerLinkActive="activo">Avisos</a>
+  <!-- absoluto: empieza por / y siempre va al mismo sitio -->
+  <a routerLink="/inicio">Volver a inicio</a>
+  <!-- relativo: sube un nivel desde /aula y entra en ayuda -->
+  <a routerLink="../ayuda">Ayuda</a>
+</nav>
+
+<hr />
+
+<router-outlet />
