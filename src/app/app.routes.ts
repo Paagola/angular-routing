@@ -24,6 +24,7 @@ export const routes: Routes = [
 
   // redirecciones, siempre antes del comodín
   { path: 'portal', redirectTo: '/aula', pathMatch: 'full' },
+  { path: 'antiguo-material/:id', redirectTo: '/aula/materiales/:id', pathMatch: 'full' },
 
   { path: '**', component: NoEncontradoComponent },
 ];
