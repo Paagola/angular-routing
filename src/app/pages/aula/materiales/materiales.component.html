@@ -1,7 +1,40 @@
 <h3>Materiales disponibles</h3>
 
+<p>Orden seleccionado: {{ orden$ | async }}</p>
+<p>Tipo seleccionado: {{ tipo$ | async }}</p>
+
+<div class="filtros">
+  <span>Ordenar:</span>
+  <a routerLink="/aula/materiales" [queryParams]="{ orden: 'asc' }">Orden ascendente</a>
+  <a routerLink="/aula/materiales" [queryParams]="{ orden: 'desc' }">Orden descendente</a>
+</div>
+
+<div class="filtros">
+  <span>Tipo (sustituye):</span>
+  <a routerLink="/aula/materiales" [queryParams]="{ tipo: 'pdf' }">PDF</a>
+  <a routerLink="/aula/materiales" [queryParams]="{ tipo: 'video' }">Vídeo</a>
+</div>
+
+<div class="filtros">
+  <span>Tipo (combina con merge):</span>
+  <a [routerLink]="[]" [queryParams]="{ tipo: 'pdf' }" queryParamsHandling="merge">Solo PDF</a>
+  <a [routerLink]="[]" [queryParams]="{ tipo: 'video' }" queryParamsHandling="merge">Solo vídeo</a>
+  <a routerLink="/aula/materiales">Quitar filtros</a>
+</div>
+
 <ul>
   <li><a [routerLink]="['/aula/materiales', 1]">Material 1</a></li>
   <li><a [routerLink]="['/aula/materiales', 7]">Material 7</a></li>
   <li><a [routerLink]="['/aula/materiales', 12]">Material 12</a></li>
+  <li>
+    <a [routerLink]="['/aula/materiales', 12]" [queryParams]="{ origen: 'destacados' }">
+      Material destacado
+    </a>
+  </li>
+  <li>
+    <!-- preserve: se lleva los query params que haya ahora mismo en la URL -->
+    <a [routerLink]="['/aula/materiales', 7]" queryParamsHandling="preserve">
+      Material 7 conservando los filtros
+    </a>
+  </li>
 </ul>

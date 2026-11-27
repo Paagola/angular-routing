@@ -17,4 +17,9 @@ export class DetalleMaterialComponent {
 
   // se actualiza cada vez que cambia el :id de la URL
   readonly id$ = this.route.paramMap.pipe(map((params) => params.get('id')));
+
+  // el origen va por query param (?origen=destacados), no forma parte de la ruta
+  readonly origen$ = this.route.queryParamMap.pipe(
+    map((params) => params.get('origen') ?? 'lista de materiales'),
+  );
 }
