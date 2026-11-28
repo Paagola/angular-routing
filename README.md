@@ -2,6 +2,8 @@
 
 Práctica de rutas en Angular: rutas básicas, redirecciones, rutas hijas, parámetros de ruta y de consulta, y lazy loading con `loadComponent` y `loadChildren`.
 
+Desplegado en Vercel: https://angular-routing-navy.vercel.app/inicio
+
 ## Cómo arrancarlo
 
 ```bash
@@ -27,14 +29,13 @@ src/app/
         ├── detalle-material/
         └── avisos/          # se carga con loadComponent dentro de aula
 docs/
-├── rutas.excalidraw         # esquema de las rutas (se abre en excalidraw.com)
-└── rutas.png
+└── rutas.svg                # esquema de las rutas hecho en Excalidraw
 vercel.json                  # rewrite para que al recargar una ruta no dé 404
 ```
 
 ## Esquema de las rutas
 
-![Esquema de rutas](docs/rutas.png)
+![Esquema de rutas](docs/rutas.svg)
 
 ## Respuestas
 
